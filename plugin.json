@@ -1,0 +1,14 @@
+{
+    "id": "pinyinAppSearch",
+    "name": "Pinyin App Search",
+    "description": "Search installed applications by Pinyin in the launcher",
+    "version": "1.0.0",
+    "author": "Anlor",
+    "icon": "translate",
+    "type": "launcher",
+    "capabilities": ["launcher", "app-search", "pinyin"],
+    "component": "./PinyinAppSearch.qml",
+    "settings": "./PinyinAppSearchSettings.qml",
+    "trigger": ";",
+    "permissions": ["settings_read", "settings_write"]
+}
