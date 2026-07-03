@@ -30,6 +30,13 @@ PluginSettings {
         defaultValue: true
     }
 
+    ToggleSetting {
+        settingKey: "pinyinOnly"
+        label: "Pinyin Only"
+        description: "Only match generated Pinyin keys, excluding original English text from search."
+        defaultValue: false
+    }
+
     StyledText {
         width: parent.width
         text: "Examples: ; shezhi, ; sz, ; zhongduan, ; firefox"

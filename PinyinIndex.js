@@ -90,15 +90,20 @@ function pinyinSyllables(text) {
     }
 }
 
-function buildFieldKeys(text) {
+function buildFieldKeys(text, options) {
+    options = options || {}
     var keys = []
-    var normalized = normalizeText(text)
-    var compact = compactText(text)
+    var pinyinOnly = !!options.pinyinOnly
 
-    if (normalized)
-        keys.push(normalized)
-    if (compact && compact !== normalized)
-        keys.push(compact)
+    if (!pinyinOnly) {
+        var normalized = normalizeText(text)
+        var compact = compactText(text)
+
+        if (normalized)
+            keys.push(normalized)
+        if (compact && compact !== normalized)
+            keys.push(compact)
+    }
 
     var syllables = pinyinSyllables(text)
     if (syllables.length > 0) {
@@ -116,11 +121,11 @@ function buildFieldKeys(text) {
     return _unique(keys)
 }
 
-function buildDocument(fields) {
+function buildDocument(fields, options) {
     var weightedKeys = []
     for (var i = 0; i < fields.length; i++) {
         var field = fields[i]
-        var keys = buildFieldKeys(field.text || "")
+        var keys = buildFieldKeys(field.text || "", options)
         for (var j = 0; j < keys.length; j++) {
             weightedKeys.push({
                 key: keys[j],

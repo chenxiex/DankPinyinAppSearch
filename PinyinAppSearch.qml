@@ -12,6 +12,7 @@ Item {
     property string trigger: ";"
     property int maxResults: 10
     property bool includeComments: true
+    property bool pinyinOnly: false
 
     property var _appIndex: []
     property string _indexSignature: ""
@@ -48,6 +49,7 @@ Item {
         trigger = pluginService.loadPluginData(pluginId, "trigger", ";")
         maxResults = Math.max(1, pluginService.loadPluginData(pluginId, "maxResults", 10))
         includeComments = pluginService.loadPluginData(pluginId, "includeComments", true)
+        pinyinOnly = pluginService.loadPluginData(pluginId, "pinyinOnly", false)
     }
 
     function getItems(query) {
@@ -157,7 +159,9 @@ Item {
             fields.push({ text: keywords[i], weight: 0.5 })
         }
 
-        return PinyinIndex.buildDocument(fields)
+        return PinyinIndex.buildDocument(fields, {
+            pinyinOnly: pinyinOnly
+        })
     }
 
     function itemForEntry(entry, score) {
@@ -216,7 +220,11 @@ Item {
     }
 
     function buildSignature(apps) {
-        const parts = [apps.length, includeComments ? "comments" : "no-comments"]
+        const parts = [
+            apps.length,
+            includeComments ? "comments" : "no-comments",
+            pinyinOnly ? "pinyin-only" : "all-text"
+        ]
         for (let i = 0; i < apps.length; i++) {
             const app = apps[i]
             parts.push([

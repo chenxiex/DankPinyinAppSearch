@@ -2,7 +2,7 @@
     "id": "pinyinAppSearch",
     "name": "Pinyin App Search",
     "description": "Search installed applications by Pinyin in the launcher",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "Anlor",
     "icon": "translate",
     "type": "launcher",
